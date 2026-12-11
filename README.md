@@ -14,6 +14,7 @@ Cloudflare Worker (static assets only).
 | `public/data/posts.json` | Cooking experiments (`{version, items: [...]}`) |
 | `public/data/places.json` | "Places I recommend" list (empty for now) |
 | `public/images/` | Post images (`dummy-*.svg` are placeholders) |
+| `public/robots.txt`, `public/sitemap.xml` | Crawling: allow all, one URL (`/`) |
 | `wrangler.toml` | Worker config + `cook.sankhacooray.com` custom domain |
 
 ## Content format
@@ -25,8 +26,11 @@ Cloudflare Worker (static assets only).
   "image": "images/x.jpg", "prepMinutes": 15, "tags": ["..."], "dummy": false }
 ```
 
-Any item with `"dummy": true` gets a "dummy image" tag, and the page shows a
-"real food coming soon" notice. Delete the sample items once real posts exist.
+Items with `"dummy": true` are **not rendered** on the live page (placeholder
+titles should not be crawled as real content). Flip `SHOW_DUMMY` at the top of
+the render script in `index.html` to preview them; when shown they get a "dummy
+image" tag and a "real food coming soon" notice. Delete the sample items once
+real posts exist.
 
 `places.json` item: `{ "name": "...", "area": "...", "why": "..." }`.
 

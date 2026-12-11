@@ -3,25 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>cook — Sankha Cooray · cooking experiments</title>
-<meta name="description" content="My simple food blog. Healthy, tasty meals made from basic building blocks that are easy to prep — cooking experiments from Singapore.">
+<title>cook: simple healthy meals from basic building blocks</title>
+<meta name="description" content="A small home-cooking blog from Singapore: healthy meals put together from a few prepared building blocks, with honest notes on time, cost and nutrition.">
 <link rel="canonical" href="https://cook.sankhacooray.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="cook">
-<meta property="og:title" content="cook — Sankha Cooray · cooking experiments">
-<meta property="og:description" content="My simple food blog. Healthy, tasty meals made from basic building blocks that are easy to prep — cooking experiments from Singapore.">
+<meta property="og:title" content="cook: simple food from basic building blocks">
+<meta property="og:description" content="Cooking experiments by a late starter in Singapore: a few easy blocks, prepped ahead, put together into healthy meals.">
 <meta property="og:url" content="https://cook.sankhacooray.com/">
 <meta property="og:image" content="https://cook.sankhacooray.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="cook — ‘Simple food, made from basic building blocks.’ beside two cooking-experiment cards: a rice, egg and greens bowl and an easy lentil dhal.">
+<meta property="og:image:alt" content="cook — the line ‘Simple food, made from basic building blocks.’ beside two illustrated meal cards: a rice, egg and greens bowl and an easy lentil dhal.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="cook — Sankha Cooray · cooking experiments">
-<meta name="twitter:description" content="My simple food blog. Healthy, tasty meals made from basic building blocks that are easy to prep — cooking experiments from Singapore.">
+<meta name="twitter:title" content="cook: simple food from basic building blocks">
+<meta name="twitter:description" content="Cooking experiments by a late starter in Singapore: a few easy blocks, prepped ahead, put together into healthy meals.">
 <meta name="twitter:image" content="https://cook.sankhacooray.com/og-image.png">
-<meta name="twitter:image:alt" content="cook — ‘Simple food, made from basic building blocks.’ beside two cooking-experiment cards: a rice, egg and greens bowl and an easy lentil dhal.">
+<meta name="twitter:image:alt" content="cook — the line ‘Simple food, made from basic building blocks.’ beside two illustrated meal cards: a rice, egg and greens bowl and an easy lentil dhal.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://cook.sankhacooray.com/#website",
+  "name": "cook",
+  "url": "https://cook.sankhacooray.com/",
+  "description": "A personal food blog: healthy meals from basic building blocks, cooked in Singapore.",
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": "https://cook.sankhacooray.com/#blog",
+  "name": "cook",
+  "url": "https://cook.sankhacooray.com/",
+  "author": {
+    "@type": "Person",
+    "name": "Sankha Cooray",
+    "url": "https://sankhacooray.com"
+  },
+  "isPartOf": { "@id": "https://cook.sankhacooray.com/#website" }
+}
+</script>
 
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -126,7 +153,10 @@ a { color: inherit; text-decoration: none; }
 .story { max-width: 64ch; font-size: 17px; color: var(--text-dim); }
 .story p + p { margin-top: 18px; }
 .story strong { color: var(--text); font-weight: 600; }
+.story a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.story a:hover { background: var(--accent-soft); }
 
+.notice[hidden] { display: none; }
 .notice { display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--warn); background: var(--warn-soft); border: 1px dashed var(--warn); border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 20px; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
@@ -177,6 +207,7 @@ a { color: inherit; text-decoration: none; }
     </a>
     <nav class="nav">
       <a href="#story">Story</a>
+      <a href="#building-blocks">Building blocks</a>
       <a href="#experiments">Experiments</a>
       <a href="#places">Places</a>
       <a href="https://sankhacooray.com">Home</a>
@@ -204,6 +235,16 @@ a { color: inherit; text-decoration: none; }
   </div>
 </section>
 
+<section class="section" id="building-blocks">
+  <div class="section-label">How I cook</div>
+  <div class="story">
+    <p>Most food blogs hand you a finished meal. What I do is closer to <strong>ingredient prep instead of meal prep</strong>: cook a few building blocks ahead — say a grain, a protein and something green — then put them together differently through the week. Other people call it component cooking; I think of it as building block meal prep.</p>
+    <p>Ingredient prep vs meal prep, in practice, comes down to what ends up in the fridge: five identical lunch boxes, or parts you can combine. Ingredient prep for the week is one session of cooking, and it still leaves room to eat what you actually feel like that evening.</p>
+    <p>I cook in Singapore, so the meal prep ideas here are sized for one person and for what an ordinary supermarket here sells. Is it cheaper to cook at home or eat out in Singapore? Not by much, from my own shopping. Eating better is the reason I cook, not the money.</p>
+    <p>"Healthy" on this site is my own judgement, not a nutritionist's. For the official version, the Health Promotion Board sets out a balanced meal as <a href="https://www.healthhub.sg/well-being-and-lifestyle/food-diet-and-nutrition/plan-your-meals-with-my-healthy-plate" rel="noopener">My Healthy Plate</a> on HealthHub. The rest of my food projects sit on <a href="https://food.sankhacooray.com">food.sankhacooray.com</a>, including <a href="https://rasa.sankhacooray.com">Rasa</a>, a directory of local dishes across Asia for the days I am eating out instead.</p>
+  </div>
+</section>
+
 <section class="section" id="experiments">
   <div class="section-label">Cooking experiments</div>
   <div class="notice" id="dummy-notice" hidden>These are dummy images and sample posts. Real food is coming soon.</div>
@@ -224,12 +265,18 @@ a { color: inherit; text-decoration: none; }
 
 <script>
 (function () {
+  // Sample posts (flagged "dummy" in posts.json) stay out of the live page, so
+  // placeholder titles and SVG stand-ins are never crawled as real content.
+  // Flip to true to preview them while editing.
+  var SHOW_DUMMY = false;
+
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function fmtDate(d) { var t = new Date(d); return isNaN(t) ? '' : t.toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' }); }
   function load(url) { return fetch(url + '?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : { items: [] }; }).catch(function () { return { items: [] }; }); }
 
   load('data/posts.json').then(function (db) {
-    var items = (db.items || []).slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+    var items = (db.items || []).filter(function (p) { return SHOW_DUMMY || !p.dummy; })
+      .sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
     var grid = document.getElementById('posts');
     if (!items.length) { document.getElementById('posts-empty').hidden = false; return; }
     if (items.some(function (p) { return p.dummy; })) document.getElementById('dummy-notice').hidden = false;
