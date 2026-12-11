@@ -241,7 +241,7 @@ a { color: inherit; text-decoration: none; }
     <p>Most food blogs hand you a finished meal. What I do is closer to <strong>ingredient prep instead of meal prep</strong>: cook a few building blocks ahead — say a grain, a protein and something green — then put them together differently through the week. Other people call it component cooking; I think of it as building block meal prep.</p>
     <p>Ingredient prep vs meal prep, in practice, comes down to what ends up in the fridge: five identical lunch boxes, or parts you can combine. Ingredient prep for the week is one session of cooking, and it still leaves room to eat what you actually feel like that evening.</p>
     <p>I cook in Singapore, so the meal prep ideas here are sized for one person and for what an ordinary supermarket here sells. Is it cheaper to cook at home or eat out in Singapore? Not by much, from my own shopping. Eating better is the reason I cook, not the money.</p>
-    <p>"Healthy" on this site is my own judgement, not a nutritionist's. For the official version, the Health Promotion Board sets out a balanced meal as <a href="https://www.healthhub.sg/well-being-and-lifestyle/food-diet-and-nutrition/plan-your-meals-with-my-healthy-plate" rel="noopener">My Healthy Plate</a> on HealthHub. The rest of my food projects sit on <a href="https://food.sankhacooray.com">food.sankhacooray.com</a>, including <a href="https://rasa.sankhacooray.com">Rasa</a>, a directory of local dishes across Asia for the days I am eating out instead.</p>
+    <p>"Healthy" on this site is my own judgement, not a nutritionist's. For the official version, the Health Promotion Board sets out a balanced meal as <a href="https://www.healthhub.sg/well-being-and-lifestyle/food-diet-and-nutrition/plan-your-meals-with-my-healthy-plate" rel="noopener" data-link="my-healthy-plate">My Healthy Plate</a> on HealthHub. The rest of my food projects sit on <a href="https://food.sankhacooray.com" data-link="food">food.sankhacooray.com</a>, including <a href="https://rasa.sankhacooray.com" data-link="rasa">Rasa</a>, a directory of local dishes across Asia for the days I am eating out instead.</p>
   </div>
 </section>
 
@@ -264,7 +264,14 @@ a { color: inherit; text-decoration: none; }
         data-tagline="cooking experiments"></script>
 
 <script>
+// Analytics: custom events (plan in the SEO Studio Analytics tab). No-op unless the shared tag set up gtag.
+function scTrack(name, params) { try { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (e) {} }
 (function () {
+  // Links in the story that lead on to related food projects and guidance
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('.story a[data-link]');
+    if (a) scTrack("select_content", { content_type: 'link', content_id: a.getAttribute('data-link'), method: 'link' });
+  });
   // Sample posts (flagged "dummy" in posts.json) stay out of the live page, so
   // placeholder titles and SVG stand-ins are never crawled as real content.
   // Flip to true to preview them while editing.
@@ -306,7 +313,7 @@ a { color: inherit; text-decoration: none; }
 })();
 </script>
 
-<script>(function(){var r=document.documentElement,K="sc-theme",mq=window.matchMedia("(prefers-color-scheme: dark)");function eff(){try{var s=localStorage.getItem(K);if(s==="light"||s==="dark")return s;}catch(e){}return mq.matches?"dark":"light";}function wire(){var b=document.getElementById("theme-toggle");if(!b)return;b.addEventListener("click",function(){var n=eff()==="dark"?"light":"dark";try{localStorage.setItem(K,n);}catch(e){}r.setAttribute("data-theme",n);window.dispatchEvent(new CustomEvent("sc-themechange",{detail:n}));});}try{if(mq.addEventListener)mq.addEventListener("change",function(){try{if(!localStorage.getItem(K))window.dispatchEvent(new CustomEvent("sc-themechange"));}catch(e){}});}catch(e){}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else wire();})();</script>
+<script>(function(){var r=document.documentElement,K="sc-theme",mq=window.matchMedia("(prefers-color-scheme: dark)");function eff(){try{var s=localStorage.getItem(K);if(s==="light"||s==="dark")return s;}catch(e){}return mq.matches?"dark":"light";}function wire(){var b=document.getElementById("theme-toggle");if(!b)return;b.addEventListener("click",function(){var n=eff()==="dark"?"light":"dark";try{localStorage.setItem(K,n);}catch(e){}r.setAttribute("data-theme",n);if(typeof scTrack==="function")scTrack("select_content",{content_type:"theme",content_id:n,method:"button"});window.dispatchEvent(new CustomEvent("sc-themechange",{detail:n}));});}try{if(mq.addEventListener)mq.addEventListener("change",function(){try{if(!localStorage.getItem(K))window.dispatchEvent(new CustomEvent("sc-themechange"));}catch(e){}});}catch(e){}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else wire();})();</script>
 <script async src="https://sankhacooray.com/js/sankha-analytics.js"></script>
 </body>
 </html>
